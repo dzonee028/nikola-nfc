@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Nikola Murganić | SOKOLUS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#252525;
+      --card:#101010;
+      --card2:#0c0c0c;
+
+      /* SOKOLUS blue (prilagodi ako hoćeš tamnije/svetlije) */
+      --blue:#0B57FF;
+      --blue2:#3A8BFF;
+
+      --text:#eaeaea;
+      --muted:#b8b8b8;
+
+      --line: rgba(11,87,255,.28);
+      --glass: rgba(255,255,255,.05);
+      --shadow: rgba(0,0,0,.65);
+    }
+
+    *{ box-sizing:border-box; margin:0; padding:0; font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial; }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      padding:44px 18px;
+      color:var(--text);
+
+      background:
+        radial-gradient(900px 520px at 20% 10%, rgba(11,87,255,.25), transparent 60%),
+        radial-gradient(820px 520px at 90% 55%, rgba(58,139,255,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg), #151515);
+    }
+
+    .card{
+      width:min(420px, 100%);
+      border-radius: 28px;
+      padding: 26px 20px 18px;
+      position:relative;
+      overflow:hidden;
+
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.01)),
+        linear-gradient(160deg, var(--card), var(--card2));
+
+      border: 1px solid rgba(255,255,255,.07);
+      box-shadow:
+        0 26px 70px var(--shadow),
+        0 0 0 1px rgba(255,255,255,.04) inset,
+        0 0 60px rgba(11,87,255,.12);
+    }
+
+    /* “pro” glow streak */
+    .card::before{
+      content:"";
+      position:absolute; inset:-80px -120px;
+      background:
+        radial-gradient(680px 340px at 25% 18%, rgba(11,87,255,.24), transparent 60%),
+        radial-gradient(680px 340px at 85% 40%, rgba(58,139,255,.18), transparent 65%),
+        conic-gradient(from 220deg at 50% 50%, rgba(11,87,255,.10), transparent 30%, rgba(58,139,255,.14), transparent 60%, rgba(11,87,255,.10));
+      filter: blur(26px);
+      opacity:.55;
+      pointer-events:none;
+    }
+
+    .topbar{
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding: 8px 0 12px;
+    }
+
+    .topbar img{
+      height:44px;
+      width:auto;
+      filter: drop-shadow(0 0 14px rgba(11,87,255,.35));
+    }
+
+    .pill{
+      position:relative;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.04);
+      border:1px solid rgba(11,87,255,.22);
+      color: rgba(255,255,255,.82);
+      font-size: 12px;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+
+    .profile{
+      position:relative;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+      margin-top: 8px;
+      gap:10px;
+    }
+
+    .ring{
+      width: 118px;
+      height: 118px;
+      border-radius: 50%;
+      padding: 3px;
+      background: conic-gradient(from 0deg, var(--blue), rgba(11,87,255,.15), var(--blue2), rgba(58,139,255,.2), var(--blue));
+      box-shadow:
+        0 0 0 1px rgba(11,87,255,.35),
+        0 18px 35px rgba(0,0,0,.65),
+        0 0 34px rgba(11,87,255,.18);
+
+      animation: none !important; /* <- garantovano ugašeno */
+}
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .avatar{
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255,255,255,.12);
+      display:block;
+    }
+
+    h1{
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+
+    .subtitle{
+      font-size: 13px;
+      color: rgba(255,255,255,.70);
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+
+    .flagline{
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .divider{
+      margin: 16px auto 14px;
+      width: 86%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(11,87,255,.45), transparent);
+      position:relative;
+    }
+
+    .grid{
+      position:relative;
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding: 2px 2px 6px;
+    }
+
+    .icon-btn{
+      height: 74px;
+      border-radius: 18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-decoration:none;
+      position:relative;
+      overflow:hidden;
+
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border: 1px solid rgba(11,87,255,.22);
+      box-shadow:
+        0 14px 30px rgba(0,0,0,.35),
+        0 0 0 1px rgba(255,255,255,.03) inset;
+
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+
+    .icon-btn::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(240px 140px at 30% 20%, rgba(11,87,255,.30), transparent 60%);
+      opacity:0;
+      transition: opacity .16s ease;
+      pointer-events:none;
+    }
+
+    .icon-btn:hover{
+      transform: translateY(-3px);
+      border-color: rgba(58,139,255,.55);
+      box-shadow:
+        0 18px 36px rgba(0,0,0,.50),
+        0 0 26px rgba(11,87,255,.22);
+    }
+
+    .icon-btn:hover::before{ opacity: 1; }
+
+    .icon{
+      width: 30px;
+      height: 30px;
+      fill:none;
+      stroke: rgba(58,139,255, .95);
+      stroke-width: 2.2;
+      filter: drop-shadow(0 0 12px rgba(11,87,255,.25));
+    }
+
+    .row{
+      position:relative;
+      display:flex;
+      gap:10px;
+      margin-top: 12px;
+    }
+
+    .cta{
+        /* background-color: red !important; */
+        margin: 3% 0%;
+      flex:1;
+      height: 46px;
+      border-radius: 14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      text-decoration:none;
+      color: rgba(255,255,255,.88);
+      font-weight: 600;
+
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(11,87,255,.22);
+      transition: .16s ease;
+    }
+
+    .cta:hover{
+      transform: translateY(-2px);
+      border-color: rgba(58,139,255,.55);
+      box-shadow: 0 0 28px rgba(11,87,255,.18);
+    }
+
+    .cta .icon{ width:18px; height:18px; }
+
+    footer{
+      margin-top: 16px;
+      text-align:center;
+      font-size: 12px;
+      color: rgba(255,255,255,.55);
+    }
+
+    footer a{
+      color: rgba(58,139,255,.95);
+      text-decoration:none;
+      border-bottom: 1px solid rgba(58,139,255,.45);
+      padding-bottom:2px;
+    }
+    
+    .icon-img{
+  width: 30px;
+  height: 30px;
+  display:block;
+  filter: drop-shadow(0 0 12px rgba(11,87,255,.25));
+}
+
+.cta .icon-img{
+  width: 18px;
+  height: 18px;
+}
+.cta_div1 .cta_div2{
+    padding: 18px;
+}
+
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <div class="topbar">
+      <!-- ubaci tvoj logo kao logo.png -->
+      <img src="logo1.png" alt="SOKOLUS">
+    </div>
+
+    <div class="profile">
+      <div class="ring">
+        <!-- ubaci tvoju sliku kao dusan.jpg -->
+        <img class="avatar" src="nikola.jpg" alt="Nikola Murganić">
+      </div>
+
+      <div class="pill">SOKOLUS • Co-Founder <span style="opacity:.9">🇷🇸</span></div>
+
+      <div>
+        <h1>Nikola Murganić</h1>
+        <div class="subtitle">AI Smart Glasses • SOKOLUS</div>
+        <div class="flagline">Serbia • sokolus.rs</div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- 3x3 icon grid (bez teksta) -->
+    <section class="grid">
+
+      <!-- LinkedIn (Simple Icons CDN) -->
+<a class="icon-btn" href="https://www.linkedin.com/in/nikolamurganic" target="_blank" rel="noopener" aria-label="LinkedIn">
+  <img class="icon-img" src="https://api.iconify.design/mdi/linkedin.svg?color=%233A8BFF" alt="LinkedIn">
+
+</a>
+
+<!-- GitHub (Simple Icons CDN) -->
+<a class="icon-btn" href="https://github.com/dzonee028" target="_blank" rel="noopener" aria-label="GitHub">
+  <img class="icon-img" src="https://cdn.simpleicons.org/github/3A8BFF" alt="">
+</a>
+
+<!-- X / Twitter (Simple Icons CDN) -->
+<a class="icon-btn" href="https://x.com/your-handle" target="_blank" rel="noopener" aria-label="X">
+  <img class="icon-img" src="https://cdn.simpleicons.org/x/3A8BFF" alt="">
+</a>
+
+<!-- Instagram (Simple Icons CDN) -->
+<a class="icon-btn" href="https://instagram.com/dzonee028" target="_blank" rel="noopener" aria-label="Instagram">
+  <img class="icon-img" src="https://cdn.simpleicons.org/instagram/3A8BFF" alt="">
+</a>
+
+<!-- WhatsApp (Simple Icons CDN) -->
+<a class="icon-btn" href="https://wa.me/381642557608" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <img class="icon-img" src="https://cdn.simpleicons.org/whatsapp/3A8BFF" alt="">
+</a>
+
+<!-- Telegram (Simple Icons CDN) -->
+<a class="icon-btn" href="https://t.me/murganic" target="_blank" rel="noopener" aria-label="Telegram">
+  <img class="icon-img" src="https://cdn.simpleicons.org/telegram/3A8BFF" alt="">
+</a>
+
+<!-- Email (Iconify API: mdi) -->
+<a class="icon-btn" href="mailto:nikolamurganic@sokolus.rs" aria-label="Email">
+  <img class="icon-img" src="https://api.iconify.design/mdi/email.svg?color=%233A8BFF" alt="">
+</a>
+
+<!-- Phone (Iconify API: mdi) -->
+<a class="icon-btn" href="tel:+381642557608" aria-label="Call">
+  <img class="icon-img" src="https://api.iconify.design/mdi/phone.svg?color=%233A8BFF" alt="">
+</a>
+
+<!-- vCard (Iconify API: mdi) -->
+<a class="icon-btn" href="NikolaMurganic.vcf" download aria-label="Save Contact">
+  <img class="icon-img" src="https://api.iconify.design/mdi/card-account-details-outline.svg?color=%233A8BFF" alt="">
+</a>
+
+
+    </section>
+
+     <div class="cta_div1">
+         <!-- bottom CTAs (ikonice + minimalan tekst ili skroz bez teksta ako želiš) -->
+      <a class="cta" href="https://sokolus.rs" target="_blank" rel="noopener" aria-label="Website">
+        <img class="icon-img" src="https://api.iconify.design/mdi/web.svg?color=%233A8BFF" alt="">
+        Website
+      </a>
+      </div>
+     <div class="cta_div2">
+      <a class="cta" href="mailto:nikolamurganic@sokolus.rs" aria-label="Email">
+        <img class="icon-img" src="https://api.iconify.design/mdi/email.svg?color=%233A8BFF" alt="">
+        Mail
+      </a>
+      </div>
+        
+
+    <footer>© 2026 • Serbia • <a href="https://sokolus.rs" target="_blank" rel="noopener">sokolus.rs</a></footer>
+  </main>
+</body>
+</html>
